@@ -24,6 +24,52 @@ class Game:
         """)
 
 
+    def print_message(self):
+        if self.tie: 
+            print("Tie game!")
+
+        elif self.winner:  
+            print(f"{self.winner} is the winner!")
+       
+        else:
+            print(f"It's {self.turn}'s turn")
+
+    def render(self):
+        self.print_board()
+        self.print_message()
+
+    def get_move(self):
+         while True:
+            move = input(f"{self.turn} your move (example: A1): ").lower()
+            if move in self.board:
+                if self.board[move] is None:
+                    self.board[move] = self.turn
+                    break
+                else:
+                    print("That space is already taken! Try again. ಠ_ಠ ")
+            else:
+                print("Invalid move! Please enter a valid key (⩺_⩹)")
+
+    
+    def check_winner(self):
+        winning_combinations = [
+            ['a1', 'b1', 'c1'],
+            ['a2', 'b2', 'c2'],
+            ['a3', 'b3', 'c3'],
+            ['a1', 'a2', 'a3'],
+            ['b1', 'b2', 'b3'],
+            ['c1', 'c2', 'c3'],
+            ['a1', 'b2', 'c3'],
+            ['a3', 'b2', 'c1']
+        ]
+
+        for combo in winning_combinations:
+            a, b, c = combo
+            if self.board[a] and self.board[a] == self.board[b] == self.board[c]:
+                self.winner = self.turn
+                return
+
+
 game_instance = Game()
 game_instance.play_game()
 game_instance.print_board()
